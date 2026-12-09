@@ -50,6 +50,7 @@ function stabilizeAndWait({ loading = false } = {}) {
       *, *::before, *::after { animation-delay: 0s !important; animation-duration: 0s !important; transition-delay: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; caret-color: transparent !important; }
       html, body { overflow-anchor: none !important; }
       html, body, body * { font-family: Arial, sans-serif !important; }
+      .home-commit { display: none !important; }
       i[class*="ion-"]::before { content: none !important; }
       html { scroll-behavior: auto !important; }
     `;

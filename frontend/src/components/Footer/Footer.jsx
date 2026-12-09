@@ -78,7 +78,7 @@ function Footer() {
     <div className="container community-footer__container">
       <div className="community-footer__main">
         <section className="community-footer__intro" aria-labelledby="footer-title">
-          <Link to="/" className="community-footer__brand" aria-label="Conduit — на головну">
+          <Link to="/" className="community-footer__brand">
             <span className="community-footer__brand-icon"><Braces size={19} strokeWidth={2.5} aria-hidden="true" /></span>
             <span>conduit</span>
             <span className="community-footer__brand-suffix">/ qa</span>

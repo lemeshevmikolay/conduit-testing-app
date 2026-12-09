@@ -27,7 +27,7 @@ function FavButton({ favorited, favoritesCount, handler, right, slug, text }) {
     <span className="favorite-control">
     <button
       className={`btn btn-sm btn-outline-primary ${buttonPosition} ${buttonStyle}`}
-      aria-label={isAuth ? `${favorited ? "Unlike" : "Like"} article` : "Sign in to like this article"}
+      aria-label={`${buttonText}${isAuth ? " article" : " (sign in to like this article)"}`}
       aria-busy={loading}
       data-testid="favorite-button"
       data-favorited={Boolean(favorited)}

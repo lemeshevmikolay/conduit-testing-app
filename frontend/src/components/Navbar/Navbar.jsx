@@ -9,7 +9,7 @@ function Navbar() {
   return (
     <nav className="app-navbar" aria-label="Main navigation">
       <div className="navbar-inner">
-        <Link className="brand-mark" to="/" aria-label="Conduit home">
+        <Link className="brand-mark" to="/">
           <span className="brand-icon"><Braces size={21} strokeWidth={2.5} /></span>
           <span>conduit</span>
         </Link>

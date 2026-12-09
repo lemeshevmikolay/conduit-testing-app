@@ -11,29 +11,34 @@ function ProfileFavArticles() {
     username,
   });
 
-  return loading ? (
-    <div className="article-preview" role="status" aria-live="polite" aria-busy="true">
-      <em>Loading {username} favorites articles...</em>
-    </div>
-  ) : error ? (
-    <p className="interaction-error" role="alert">{error}</p>
-  ) : articles.length > 0 ? (
+  return (
     <>
-      <ArticlesPreview
-        articles={articles}
-        loading={loading}
-        updateArticles={setArticlesData}
-      />
+      <h1 className="visually-hidden">{username}&apos;s favorited articles</h1>
+      {loading ? (
+        <div className="article-preview" role="status" aria-live="polite" aria-busy="true">
+          <em>Loading {username} favorites articles...</em>
+        </div>
+      ) : error ? (
+        <p className="interaction-error" role="alert">{error}</p>
+      ) : articles.length > 0 ? (
+        <>
+          <ArticlesPreview
+            articles={articles}
+            loading={loading}
+            updateArticles={setArticlesData}
+          />
 
-      <ArticlesPagination
-        articlesCount={articlesCount}
-        location="favorites"
-        updateArticles={setArticlesData}
-        username={username}
-      />
+          <ArticlesPagination
+            articlesCount={articlesCount}
+            location="favorites"
+            updateArticles={setArticlesData}
+            username={username}
+          />
+        </>
+      ) : (
+        <div className="article-preview">{username} doesn&apos;t have favorites.</div>
+      )}
     </>
-  ) : (
-    <div className="article-preview">{username} doesn't have favorites.</div>
   );
 }
 

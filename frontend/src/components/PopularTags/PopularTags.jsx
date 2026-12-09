@@ -18,7 +18,7 @@ function PopularTags() {
   return (
     <aside className="col-md-3">
       <div className="sidebar">
-        <h6>Popular Tags</h6>
+        <h2>Popular Tags</h2>
         <div className="tag-list" aria-busy={loading}>
           {tags.length > 0 ? (
             <TagButton tagsList={tags} />

@@ -19,7 +19,7 @@ function DropdownMenu() {
   };
 
   return (
-    <li className="nav-item dropdown" onKeyDown={(event) => {
+    <div className="nav-item dropdown" onKeyDown={(event) => {
       if (event.key === "Escape" && dropdown) {
         setDropdown(false);
         toggleRef.current?.focus();
@@ -48,7 +48,7 @@ function DropdownMenu() {
         <div className="dropdown-divider"></div>
         <DropdownItem icon="ion-log-out" text="Logout" handler={logout} />
       </div>}
-    </li>
+    </div>
   );
 }
 

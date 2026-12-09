@@ -42,7 +42,7 @@ function ArticlesPreview({ articles, loading, updateArticles }) {
             state={article}
             className="preview-link"
           >
-            <h1>{article.title}</h1>
+            <h2>{article.title}</h2>
             <p>{article.description}</p>
             <span>Read more...</span>
             <ArticleTags tagList={article.tagList} />
