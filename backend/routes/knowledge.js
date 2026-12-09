@@ -108,8 +108,9 @@ router.delete("/manage/:slug", verifyToken, async (req, res, next) => {
 
 router.get("/categories", async (req, res, next) => {
   try {
+    const section = sections.includes(req.query.section) ? req.query.section : undefined;
     const rows = await KnowledgeItem.findAll({
-      where: { published: true }, attributes: ["section", "category"],
+      where: { published: true, ...(section ? { section } : {}) }, attributes: ["section", "category"],
       group: ["section", "category"], order: [["section", "ASC"], ["category", "ASC"]], raw: true,
     });
     const categories = rows.reduce((grouped, row) => {
@@ -143,16 +144,27 @@ router.get("/", async (req, res, next) => {
       const term = `%${String(search).trim().slice(0, 100)}%`;
       where[Op.or] = ["title", "summary", "body", "question", "answer", "category"].map((field) => ({ [field]: { [Op.like]: term } }));
     }
+    if (req.query.random === "true") {
+      const total = await KnowledgeItem.count({ where });
+      if (!total) return res.json({ item: null, total: 0 });
+      const item = await KnowledgeItem.findOne({
+        where,
+        offset: Math.floor(Math.random() * total),
+        attributes: ["slug", "kind", "section", "category", "title", "summary", "body", "question", "answer", "difficulty", "questionType", "orderIndex", "estimatedReadingTime", "sourceName", "sourceUrl", "tags"],
+      });
+      return res.json({ item, total });
+    }
+    const parsedLimit = Number.parseInt(req.query.limit, 10);
+    const limit = Number.isInteger(parsedLimit) ? Math.min(Math.max(parsedLimit, 1), 50) : 12;
+    const parsedOffset = Number.parseInt(req.query.offset, 10);
+    const offset = Number.isInteger(parsedOffset) ? Math.max(parsedOffset, 0) : 0;
+    const total = await KnowledgeItem.count({ where });
     const items = await KnowledgeItem.findAll({
       where,
-      attributes: ["slug", "kind", "section", "category", "title", "summary", "body", "question", "answer", "difficulty", "questionType", "orderIndex", "estimatedReadingTime", "sourceName", "sourceUrl", "tags"],
-      include: [
-        { model: KnowledgeSource, as: "sourceRecords", attributes: ["title", "url", "type", "description"] },
-        { model: KnowledgeRelation, as: "outgoingRelations", attributes: ["relationType"], required: false, include: [{ model: KnowledgeItem, as: "targetArticle", attributes: ["slug", "title", "summary", "category", "orderIndex", "estimatedReadingTime"], where: { published: true }, required: false }] },
-      ],
-      order: [["orderIndex", "ASC"], ["title", "ASC"]], limit: 500,
+      attributes: ["slug", "kind", "section", "category", "title", "summary", "question", "difficulty", "questionType", "orderIndex", "estimatedReadingTime"],
+      order: [["orderIndex", "ASC"], ["title", "ASC"]], limit, offset,
     });
-    res.json({ items, total: items.length });
+    res.json({ items, total, limit, offset });
   } catch (error) { next(error); }
 });
 

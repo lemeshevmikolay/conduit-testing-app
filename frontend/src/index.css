@@ -468,6 +468,10 @@ footer .attribution a, footer .nav-link { color: #aaa; }
 .hub-related small { color: #ff9aa7; font-size: .66rem; }
 .hub-related strong { font-size: .78rem; line-height: 1.45; }
 .hub-state { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 35px 20px; color: #b1b1ba; text-align: center; font-size: .83rem; }
+.hub-load-more { display: inline-flex; grid-column: 1 / -1; align-items: center; justify-content: center; gap: 7px; min-height: 38px; margin: 4px 0 12px; padding: 0 14px; color: #ffd7dc; border: 1px solid rgba(255,82,102,.25); border-radius: 10px; background: rgba(255,82,102,.08); cursor: pointer; font: inherit; font-size: .75rem; }
+.hub-load-more:hover:not(:disabled) { border-color: rgba(255,82,102,.5); background: rgba(255,82,102,.14); }
+.hub-load-more:disabled { cursor: wait; opacity: .7; }
+.hub-library__nav .hub-load-more { width: 100%; }
 .hub-state h3 { margin: 5px 0 0; color: #eee; font-size: 1rem; }
 .hub-state p { margin: 0; }
 .hub-state--error button { margin-top: 8px; padding: 8px 12px; color: #ffd4da; border: 1px solid rgba(255,82,102,.3); border-radius: 8px; background: rgba(255,82,102,.1); cursor: pointer; }

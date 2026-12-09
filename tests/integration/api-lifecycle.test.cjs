@@ -62,6 +62,28 @@ test("positive API contract and database lifecycle", async (t) => {
     assert.deepEqual({ status: data.status, database: data.database }, { status: "ok", database: "ok" });
   });
 
+  await t.test("Knowledge lists are paginated summaries and details load by slug", async () => {
+    const listing = await api("/knowledge?section=tools&limit=2&offset=0");
+    assertContract(listing.response, listing.data);
+    assert.equal(listing.data.items.length, 2);
+    assert.ok(listing.data.total > listing.data.items.length);
+    assert.equal(listing.data.limit, 2);
+    assert.equal(listing.data.offset, 0);
+    assert.ok(listing.data.items.every((item) => item.section === "tools"));
+    assert.equal("body" in listing.data.items[0], false);
+    assert.equal("answer" in listing.data.items[0], false);
+    assert.equal("sourceRecords" in listing.data.items[0], false);
+
+    const detail = await api(`/knowledge/${encodeURIComponent(listing.data.items[0].slug)}`);
+    assertContract(detail.response, detail.data);
+    assert.equal(detail.data.item.slug, listing.data.items[0].slug);
+    assert.equal(typeof detail.data.item.body, "string");
+
+    const categories = await api("/knowledge/categories?section=tools");
+    assertContract(categories.response, categories.data);
+    assert.ok(categories.data.categories.tools.length > 0);
+  });
+
   await t.test("02. Register a user and persist an unverified account", async () => {
     const result = await api("/users", { method: "POST", body: { user } });
     assertContract(result.response, result.data, 201);

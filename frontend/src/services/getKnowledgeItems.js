@@ -1,6 +1,6 @@
 import api from "./api";
 
-export default async function getKnowledgeItems() {
-  const { data } = await api.get("/api/knowledge");
-  return data.items || [];
+export default async function getKnowledgeItems(params = {}) {
+  const { data } = await api.get("/api/knowledge", { params });
+  return data;
 }
